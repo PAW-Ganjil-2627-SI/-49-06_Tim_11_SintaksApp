@@ -1342,7 +1342,7 @@
             "time": "2026-10-09T14:45:13+00:00"
         },
         {
-            "name": "laravel/sanctum",
+              "name": "laravel/sanctum",
             "version": "v4.5.0",
             "source": {
                 "type": "git",
