@@ -52,9 +52,9 @@
                             <td>{{ $row->kata_kunci }}</td>
                             <td>{{ $row->deskripsi }}</td>
                             <td>
-                                <a href="{{ route('topik.edit', $row->id) }}" class="btn-edit">Edit</a>
+                                <a href="{{ url('/topik/' . $row->id . '/edit') }}" class="btn-edit">Edit</a>
                                 @if(auth()->user()->role == 'admin')
-                                    <form action="{{ route('topik.destroy', $row->id) }}" method="POST" style="display:inline;">
+                                    <form action="{{ url('/topik/' . $row->id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn-delete" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</button>
@@ -72,9 +72,9 @@
         </section>
 
         <div class="action" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
-            <a href="{{ route('topik.create') }}" class="btn">+ Tambah Topik</a>
+            <a href="{{ url('/topik/create') }}" class="btn">+ Tambah Topik</a>
 
-            <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+            <form action="{{ url('/logout') }}" method="POST" style="margin: 0;">
                 @csrf
                 <button type="submit" class="btn-delete" style="padding: 10px 20px; cursor: pointer;">Logout</button>
             </form>

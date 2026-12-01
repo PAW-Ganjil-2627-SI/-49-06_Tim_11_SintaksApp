@@ -31,7 +31,7 @@ class TopikController extends Controller
         ]);
 
         TopikPenelitian::create($request->all());
-        return redirect()->route('topik.index')->with('success', 'Data berhasil ditambahkan!');
+        return redirect('/topik')->with('success', 'Data berhasil ditambahkan!');
     }
 
     // Buka form edit data
@@ -53,7 +53,7 @@ class TopikController extends Controller
 
         $topik = TopikPenelitian::findOrFail($id);
         $topik->update($request->all());
-        return redirect()->route('topik.index')->with('success', 'Data berhasil diupdate!');
+        return redirect('/topik')->with('success', 'Data berhasil diupdate!');
     }
 
     // Hapus data
@@ -61,6 +61,6 @@ class TopikController extends Controller
     {
         $topik = TopikPenelitian::findOrFail($id);
         $topik->delete();
-        return redirect()->route('topik.index')->with('success', 'Data berhasil dihapus!');
+        return redirect('/topik')->with('success', 'Data berhasil dihapus!');
     }
 }

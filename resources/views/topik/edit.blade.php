@@ -11,14 +11,11 @@
     <header>
         <div class="container">
             <h1>Sistem Tugas Akhir & Skripsi</h1>
+            <p>Modul Topik Penelitian</p>
         </div>
     </header>
-    <nav>
-        <div class="container nav-content">
-            <a href="{{ route('topik.index') }}">Daftar Topik</a>
-            <a href="{{ route('topik.create') }}">Tambah Topik</a>
-        </div>
-    </nav>
+
+    @include('layouts.navbar')
 
     <main class="container">
         <section class="page-title">
@@ -27,7 +24,7 @@
         </section>
 
         <section class="form-card">
-            <form action="{{ route('topik.update', $topik->id) }}" method="POST">
+            <form action="{{ url('/topik/' . $topik->id) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <div class="form-group">
@@ -51,7 +48,7 @@
                 </div>
 
                 <div class="form-action">
-                    <a href="{{ route('topik.index') }}" class="cancel-btn">Batal</a>
+                    <a href="{{ url('/topik') }}" class="cancel-btn">Batal</a>
                     <button type="submit" class="btn">Simpan Perubahan</button>
                 </div>
             </form>
