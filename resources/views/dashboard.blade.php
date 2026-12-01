@@ -6,7 +6,6 @@
     <title>Dashboard - Sistem Tugas Akhir & Skripsi</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-
 <body>
     <header>
         <div class="container">
@@ -23,50 +22,39 @@
             <p>Pilih modul di bawah ini untuk mengelola atau menambahkan data baru</p>
         </section>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
-            <!-- Kartu Modul Topik Penelitian -->
-            <section class="table-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                    <h3 style="margin-bottom: 8px; color: #5a1846;">Modul Topik Penelitian</h3>
-                    <p style="color: #555; font-size: 14px; margin-bottom: 20px;">Kelola daftar topik skripsi, rumpun ilmu, dan kata kunci penelitian.</p>
-                </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 25px;">
+            <div class="form-card" style="margin: 0;">
+                <h3 style="color: #6b1d3a; margin-bottom: 10px;">Modul Topik Penelitian</h3>
+                <p style="color: #555; margin-bottom: 20px; font-size: 14px;">Kelola daftar topik skripsi, rumpun ilmu, dan kata kunci penelitian.</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="{{ route('topik.index') }}" class="btn">Lihat Data</a>
-                    <a href="{{ route('topik.create') }}" class="btn-edit" style="padding: 10px 16px; text-decoration: none;">+ Tambah Topik</a>
+                    <a href="{{ url('/topik') }}" class="btn">Lihat Data</a>
+                    <a href="{{ url('/topik/create') }}" class="btn" style="background-color: #2e7d32;">+ Tambah Topik</a>
                 </div>
-            </section>
+            </div>
 
-            <!-- Kartu Modul Dosen Pembimbing -->
-            <section class="table-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                    <h3 style="margin-bottom: 8px; color: #5a1846;">Modul Dosen Pembimbing</h3>
-                    <p style="color: #555; font-size: 14px; margin-bottom: 20px;">Kelola profil dosen pembimbing, NIDN, jabatan, dan kepakaran riset.</p>
-                </div>
+            <div class="form-card" style="margin: 0;">
+                <h3 style="color: #6b1d3a; margin-bottom: 10px;">Modul Dosen Pembimbing</h3>
+                <p style="color: #555; margin-bottom: 20px; font-size: 14px;">Kelola profil dosen pembimbing, NIDN, jabatan, dan kepakaran riset.</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="{{ route('dosen.index') }}" class="btn">Lihat Data</a>
-                    <a href="{{ route('dosen.create') }}" class="btn-edit" style="padding: 10px 16px; text-decoration: none;">+ Tambah Dosen</a>
+                    <a href="{{ url('/dosen') }}" class="btn">Lihat Data</a>
+                    <a href="{{ url('/dosen/create') }}" class="btn" style="background-color: #2e7d32;">+ Tambah Dosen</a>
                 </div>
-            </section>
+            </div>
 
-            <!-- Kartu Modul Data Mahasiswa -->
-            <section class="table-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                    <h3 style="margin-bottom: 8px; color: #5a1846;">Modul Data Mahasiswa</h3>
-                    <p style="color: #555; font-size: 14px; margin-bottom: 20px;">Kelola data mahasiswa peserta TA, NIM, angkatan, dan status kelulusan SKS.</p>
-                </div>
+            <div class="form-card" style="margin: 0;">
+                <h3 style="color: #6b1d3a; margin-bottom: 10px;">Modul Data Mahasiswa</h3>
+                <p style="color: #555; margin-bottom: 20px; font-size: 14px;">Kelola data mahasiswa peserta TA, NIM, angkatan, dan status kelulusan SKS.</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="{{ route('mahasiswa.index') }}" class="btn">Lihat Data</a>
-                    @if(Auth::check() && in_array(Auth::user()->role, ['admin', 'petugas']))
-                        <a href="{{ route('mahasiswa.create') }}" class="btn-edit" style="padding: 10px 16px; text-decoration: none;">+ Tambah Mahasiswa</a>
-                    @endif
+                    <a href="{{ url('/mahasiswa') }}" class="btn">Lihat Data</a>
+                    <a href="{{ url('/mahasiswa/create') }}" class="btn" style="background-color: #2e7d32;">+ Tambah Mahasiswa</a>
                 </div>
-            </section>
+            </div>
         </div>
 
-        <div class="action" style="display: flex; justify-content: flex-end; margin-top: 25px;">
-            <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+        <div style="display: flex; justify-content: flex-end; margin-top: 25px;">
+            <form action="{{ url('/logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="btn-delete" style="padding: 10px 20px; cursor: pointer;">Logout</button>
+                <button type="submit" class="btn" style="background-color: #c62828;">Logout</button>
             </form>
         </div>
     </main>
