@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sistem Topik Penelitian</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Login - Sistem Tugas Akhir & Skripsi</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
     <header>
         <div class="container">
             <h1>Sistem Tugas Akhir & Skripsi</h1>
-            <p>Modul Topik Penelitian</p>
+            <p>Dashboard Terpadu — Kelompok 11 (SI-49-06)</p>
         </div>
     </header>
 
@@ -27,11 +28,11 @@
         @endif
 
         <section class="form-card">
-            <form action="/login" method="POST">
+            <form action="{{ url('/login') }}" method="POST">
                 @csrf
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="text" id="email" name="email" value="fargan@gmail.com" placeholder="Contoh: admin@gmail.com" required>
+                    <input type="email" id="email" name="email" value="{{ old('email', 'fargan@gmail.com') }}" placeholder="Contoh: admin@gmail.com" required>
                 </div>
 
                 <div class="form-group">
@@ -48,5 +49,13 @@
             </form>
         </section>
     </main>
+
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
 </body>
 </html>

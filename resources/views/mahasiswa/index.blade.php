@@ -15,23 +15,7 @@
         </div>
     </header>
 
-    <nav>
-        <div class="container nav-content" style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="display: flex; gap: 30px;">
-                <a href="{{ route('mahasiswa.index') }}" class="active">Daftar Mahasiswa</a>
-                @if(Auth::check() && in_array(Auth::user()->role, ['admin', 'petugas']))
-                    <a href="{{ route('mahasiswa.create') }}">Tambah Mahasiswa</a>
-                @endif
-            </div>
-            
-            @auth
-                <div style="color: #333; font-size: 16px; font-weight: 500;">
-                    <span>Halo, <strong>{{ Auth::user()->name }}</strong> 
-                    (<span style="background: rgba(0, 0, 0, 0.1); padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-size: 14px; color: #b83dc4;">{{ Auth::user()->role }}</span>)</span>
-                </div>
-            @endauth
-        </div>
-    </nav>
+    @include('layouts.navbar')
 
     <main class="container">
         <section class="page-title">
@@ -70,7 +54,6 @@
                             </td>
                             <td>
                                 <a href="{{ route('mahasiswa.edit', $mhs->id) }}" class="btn-edit">Edit</a>
-                                
                                 @if(Auth::user()->role === 'admin')
                                     <form action="{{ route('mahasiswa.destroy', $mhs->id) }}" method="POST" style="display:inline;">
                                         @csrf
@@ -111,7 +94,6 @@
             <p>Nama: Nilna Mina Septiani</p>
             <p>NIM: 102022500190</p>
             <p>Kelas: SI4906</p>
-            <p>Kelompok: 11</p>
             <p>Modul Data Mahasiswa</p>
         </div>
     </footer>

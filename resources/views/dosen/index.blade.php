@@ -15,25 +15,12 @@
         </div>
     </header>
 
-    <nav>
-        <div class="container nav-content" style="display: flex; justify-content: space-between; align-items: center;">
-            <div>
-                <a href="{{ route('dosen.index') }}" class="active">Daftar Dosen</a>
-                <a href="{{ route('dosen.create') }}">Tambah Dosen</a>
-            </div>
-            
-            <!-- Menampilkan Nama & Role Pengguna yang Login -->
-            <div style="color: #333; font-size: 16px; font-weight: 500;">
-                <span>Halo, <strong>{{ auth()->user()->name }}</strong> 
-                (<span style="background: rgba(0, 0, 0, 0.1); padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-size: 14px; color: #b83dc4;">{{ auth()->user()->role }}</span>)</span>
-            </div>
-        </div>
-    </nav>
+    @include('layouts.navbar')
 
     <main class="container">
         <section class="page-title">
             <h2>Daftar Dosen Pembimbing</h2>
-            <p>Kelola profil dosen pembimbing </p>
+            <p>Kelola profil dosen pembimbing</p>
         </section>
 
         <section class="table-card">
@@ -60,8 +47,6 @@
                             <td>{{ $row->kepakaran }}</td>
                             <td>
                                 <a href="{{ route('dosen.edit', $row->id) }}" class="btn-edit">Edit</a>
-                                
-                                <!-- Tombol Hapus HANYA MUNCUL untuk Admin -->
                                 @if(auth()->user()->role == 'admin')
                                     <form action="{{ route('dosen.destroy', $row->id) }}" method="POST" style="display:inline;">
                                         @csrf
@@ -80,7 +65,6 @@
             </table>
         </section>
 
-        <!-- Tombol Tambah Dosen + Tombol Logout -->
         <div class="action" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
             <a href="{{ route('dosen.create') }}" class="btn">+ Tambah Dosen</a>
 
@@ -97,8 +81,7 @@
             <p>Nama: Naurah Syakirah Renata</p>
             <p>NIM: 102022530048</p>
             <p>Kelas: SI-4906</p>
-            <p>Kelompok 9</p>
-            <p>Modul B - Dosen Pembimbing</p>
+            <p>Modul Dosen Pembimbing</p>
         </div>
     </footer>
 </body>

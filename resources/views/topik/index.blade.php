@@ -15,20 +15,7 @@
         </div>
     </header>
 
-    <nav>
-        <div class="container nav-content" style="display: flex; justify-content: space-between; align-items: center;">
-            <div>
-                <a href="{{ route('topik.index') }}" class="active">Daftar Topik</a>
-                <a href="{{ route('topik.create') }}">Tambah Topik</a>
-            </div>
-            
-            <!-- Menampilkan Nama & Role Pengguna yang Login -->
-            <div style="color: #333; font-size: 16px; font-weight: 500;">
-                <span>Halo, <strong>{{ auth()->user()->name }}</strong> 
-                (<span style="background: rgba(0, 0, 0, 0.1); padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-size: 14px; color: #b83dc4;">{{ auth()->user()->role }}</span>)</span>
-            </div>
-        </div>
-    </nav>
+    @include('layouts.navbar')
 
     <main class="container">
         <section class="page-title">
@@ -66,8 +53,6 @@
                             <td>{{ $row->deskripsi }}</td>
                             <td>
                                 <a href="{{ route('topik.edit', $row->id) }}" class="btn-edit">Edit</a>
-                                
-                                <!-- Tombol Hapus HANYA MUNCUL untuk Admin -->
                                 @if(auth()->user()->role == 'admin')
                                     <form action="{{ route('topik.destroy', $row->id) }}" method="POST" style="display:inline;">
                                         @csrf
@@ -86,7 +71,6 @@
             </table>
         </section>
 
-        <!-- Tombol Tambah Topik + Tombol Logout -->
         <div class="action" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
             <a href="{{ route('topik.create') }}" class="btn">+ Tambah Topik</a>
 

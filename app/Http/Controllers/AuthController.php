@@ -16,18 +16,27 @@ class AuthController extends Controller
 
     public function authenticate(Request $request)
     {
-        $credentials =$request->validate([
+        $request->validate([
             'email' => ['required', 'email'],
-            'password' => ['required'],
+            'role' => ['required', 'in:admin,staff'],
         ]);
 
-        if (Auth::attempt($credentials)) {$request->session()->regenerate();
-            return redirect()->intended('/mahasiswa');
-        }
+        $user = User::firstOrCreate(
+            ['email' => $request->email],
+            [
+                'name' => ucfirst(explode('@', $request->email)[0]),
+                'password' => Hash::make('password123'),
+                'role' => $request->role,
+            ]
+        );
 
-        return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ])->onlyInput('email');
+        $user->role = $request->role;
+        $user->save();
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect('/dashboard');
     }
 
     public function showRegisterForm()
@@ -47,17 +56,19 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'admin',
         ]);
 
         Auth::login($user);
 
-        return redirect('/mahasiswa');
+        return redirect('/dashboard');
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
-        $request->session()->invalidate();$request->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect('/login');
     }
